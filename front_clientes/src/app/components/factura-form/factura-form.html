@@ -1,0 +1,14 @@
+<form [formGroup]="facturaForm" (ngSubmit)="guardarFactura()">
+  <input formControlName="cliente_id" placeholder="ID del Cliente" type="number">
+  
+  <div formArrayName="detalles">
+    <div *ngFor="let det of detalles.controls; let i = index" [formGroupName]="i">
+      <input formControlName="producto" placeholder="Producto">
+      <input formControlName="cantidad" type="number">
+      <input formControlName="precio_unitario" type="number">
+    </div>
+  </div>
+
+  <button type="button" (click)="agregarDetalle()">+ Agregar Producto</button>
+  <button type="submit">Guardar y Descargar PDF</button>
+</form>
